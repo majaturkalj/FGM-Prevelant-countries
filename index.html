@@ -52,6 +52,7 @@
       center: [13.36, 20.90],
       zoom: 3,
       maxBounds: [[-28.61, -45.84], [48.50, 144.74]],
+      minZoom: 2
       });
 
     // OpenStreetMap basemap
@@ -130,18 +131,13 @@
     `;
     }
 
-    // Toolip and click eevents
+    // Toolip, mouse over and mouse out events
     function onEachFeature(feature, layer) {
 
         // Create tooltip
         layer.bindTooltip(feature.properties.CNTR_NAME, {
             sticky: true,
             direction: 'top'
-        });
-
-        // Zoom into individual country on click
-        layer.on('click', function(e) {
-            map.fitBounds(layer.getBounds());
         });
 
         // Add event listeners
@@ -153,7 +149,7 @@
 
             mouseover: function(e) {
                 e.target.setStyle({
-                    weight: 3,
+                    weight: 4,
                     color: '#333333',
                     fillOpacity: 1
                 });
