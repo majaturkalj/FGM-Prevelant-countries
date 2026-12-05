@@ -20,7 +20,7 @@ body {
     height: 100vh;
     padding: 20px;
     background-color: #f5f5f5;
-    border-left: 1px solid #cccccc;
+    border-left: 2px solid #cccccc;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
